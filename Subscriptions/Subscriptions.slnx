@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Subscriptions.Tests/Subscriptions.Tests.csproj" Id="01cd9030-7351-44be-87ff-299500e8b11e" />
+  <Project Path="Subscriptions/Subscriptions.csproj" />
+</Solution>

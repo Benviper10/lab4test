@@ -1,0 +1,84 @@
+@host = https://localhost:7203
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwianRpIjoiM2NlZjQyZTEtZTYyOC00ZGNiLWE1NjMtMTQ3ZWIyYmExMWVhIiwibmJmIjoxNzkzNTI0MjY2LCJleHAiOjE3OTM1Mjc4NjYsImlzcyI6IlN1YnNjcmlwdGlvbnMiLCJhdWQiOiJTdWJzY3JpcHRpb25zQ2xpZW50In0.z4LhCg8mrR5Zy7BNV2SNy1oZ9XrMwwkapRj8lgw4Fas
+@paymentSubscriptionId = 2
+
+### Регистрация
+POST {{host}}/api/auth/register
+Content-Type: application/json
+
+{
+  "email": "student@example.com",
+  "password": "MyPassword123"
+}
+
+### Вход
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "student@example.com",
+  "password": "MyPassword123"
+}
+
+### Создать подписку
+POST {{host}}/api/subscriptions
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Музыка",
+  "category": "entertainment",
+  "amount": 299,
+  "period": "monthly",
+  "nextPaymentDate": "2026-12-01"
+}
+
+### Получить свои подписки
+GET {{host}}/api/subscriptions
+Authorization: Bearer {{token}}
+
+### Изменить подписку
+PUT {{host}}/api/subscriptions/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Музыка Плюс",
+  "category": "entertainment",
+  "amount": 399,
+  "period": "monthly",
+  "nextPaymentDate": "2026-12-01"
+}
+
+### Список без авторизации
+GET {{host}}/api/subscriptions
+
+### Отменить подписку
+DELETE {{host}}/api/subscriptions/1
+Authorization: Bearer {{token}}
+
+### Записать оплату
+POST {{host}}/api/subscriptions/{{paymentSubscriptionId}}/payments
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "dueDate": "2026-12-01",
+  "paidOn": "2026-11-01"
+}
+
+### История платежей
+GET {{host}}/api/subscriptions/{{paymentSubscriptionId}}/payments
+Authorization: Bearer {{token}}
+
+### Отчёт о расходах
+GET {{host}}/api/reports/expenses?from=2026-11-01&to=2026-11-01
+Authorization: Bearer {{token}}
+
+### Отчёт за период без платежей
+GET {{host}}/api/reports/expenses?from=2026-10-01&to=2026-10-31
+Authorization: Bearer {{token}}
+
+### Отчёт с неправильным периодом
+GET {{host}}/api/reports/expenses?from=2026-11-02&to=2026-11-01
+Authorization: Bearer {{token}}
